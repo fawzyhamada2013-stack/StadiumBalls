@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadium Balls | متجر كرة القدم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-futbol logo-icon"></i>
+                <span class="logo-text">STADIUM <span class="highlight">BALLS</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">الرئيسية</a>
+                <a href="#products" class="nav-link">جميع الكرات</a>
+                <a href="#checkout" class="nav-link">إتمام الدفع</a>
+            </nav>
+            <div class="header-actions">
+                <div class="cart-icon-wrapper" id="cart-toggle">
+                    <i class="fa-solid fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-text">
+                <span class="badge-2026">إصدار حصري</span>
+                <h1>كورة المونديال الحقيقية <span class="neon-text">TRIONDA</span></h1>
+                <p>النسخة الرسمية الذكية المعتمدة للمباريات، متوفرة الآن بجميع الفئات بالإضافة إلى كرات أساطير الملاعب التاريخية.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">تسوق الآن</a>
+                    <a href="#checkout" class="btn btn-secondary">شراء سريع</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="glowing-orb"></div>
+                <svg class="main-ball-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+                    <path d="M 20 25 Q 40 40 50 20 Q 60 40 80 25 Q 65 60 50 80 Q 35 60 20 25 Z" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                    <path d="M 50 20 Q 50 50 80 25" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+                    <path d="M 20 25 Q 50 50 50 80" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                    <path d="M 80 25 Q 50 50 35 60" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="section-header">
+            <h2>مخزن الكرات الاحترافي <span class="highlight">(20 كرة حقيقية)</span></h2>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">كل المعروض</button>
+                <button class="filter-btn" data-filter="wc">كأس العالم</button>
+                <button class="filter-btn" data-filter="history">أساطير تاريخية</button>
+            </div>
+        </div>
+        <div class="products-grid" id="products-container"></div>
+    </section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>عربة التسوق الخاصة بك</h3>
+            <i class="fa-solid fa-xmark close-cart" id="cart-close"></i>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <div class="empty-cart-msg">العربة فارغة حالياً.. أضف بعض الكرات!</div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>الإجمالي الكلي:</span>
+                <span id="cart-total-price">0 جنيه</span>
+            </div>
+            <a href="#checkout" class="btn btn-primary checkout-shortcut" id="go-to-checkout">الانتقال لتأكيد البيانات</a>
+        </div>
+    </div>
+
+    <section id="checkout" class="checkout-section">
+        <div class="checkout-container">
+            <div class="checkout-form-side">
+                <h2>إتمام الشراء والدفع الآمن</h2>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="fullname">الاسم بالكامل</label>
+                        <input type="text" id="fullname" placeholder="الاسم ثلاثي أو رباعي" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" placeholder="01xxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="governorate">المحافظة</label>
+                            <select id="governorate" required>
+                                <option value="">اختر محافظتك</option>
+                                <option value="cairo">القاهرة (شحن 50 ج)</option>
+                                <option value="giza">الجيزة (شحن 50 ج)</option>
+                                <option value="alex">الإسكندرية (شحن 80 ج)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">العنوان بالتفصيل</label>
+                        <input type="text" id="address" placeholder="اسم الشارع ورقم العقار" required>
+                    </div>
+
+                    <div class="payment-methods-grid">
+                        <label class="payment-method-card active">
+                            <input type="radio" name="payment_opt" value="cod" checked>
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                            <span>الدفع عند الاستلام</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-order-btn">تأكيد الطلب وشحن المنتجات الآن</button>
+                </form>
+            </div>
+
+            <div class="checkout-summary-side">
+                <h3>ملخص الفاتورة</h3>
+                <div class="summary-items-list" id="summary-items">
+                    <p style="color: #64748b; text-align: center;">العربة فارغة.</p>
+                </div>
+                <div class="summary-totals">
+                    <div class="s-row"><span>إجمالي المنتجات:</span><span id="subtotal-val">0 ج.م</span></div>
+                    <div class="s-row"><span>مصاريف الشحن:</span><span id="shipping-val">0 ج.م</span></div>
+                    <hr style="border-color: #334155; margin: 15px 0;">
+                    <div class="s-row final-total"><span>الإجمالي النهائي:</span><span id="final-total-val">0 ج.م</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="success-overlay" id="success-modal">
+        <div class="success-box">
+            <div class="success-icon-circle"><i class="fa-solid fa-check-double"></i></div>
+            <h2>تم استلام طلبك بنجاح!</h2>
+            <p id="success-msg-text"></p>
+            <button class="btn btn-primary" id="close-modal-btn">العودة للمتجر</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
